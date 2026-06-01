@@ -57,10 +57,11 @@ public class DatabaseSchemaFixer {
 
     private void makeLegacyQuestionTextColumnNullable() {
         try {
-            // The Question entity now explicitly maps to question_text column
-            // No need for migration logic since we're using the correct column name
-            if (!columnExists("questions", "question_text")) {
-                System.out.println("question_text column does not exist in database");
+            // The Question entity maps to the existing questions.text column.
+            // If a newer question_text column also exists from a previous run, it is
+            // not populated by inserts and must be nullable for legacy schemas.
+            if (columnExists("questions", "question_text")) {
+                jdbcTemplate.execute("ALTER TABLE questions MODIFY question_text VARCHAR(1000) NULL");
             }
         } catch (Exception e) {
             System.out.println("Question schema compatibility check skipped for question_text: " + e.getMessage());

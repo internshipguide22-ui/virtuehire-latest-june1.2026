@@ -15,7 +15,7 @@ public class Question {
     @Column(nullable = false)
     private int level;
 
-    @Column(name = "question_text", nullable = false, length = 1000)
+    @Column(name = "text", nullable = false, length = 1000)
     private String text;
 
     @ElementCollection(fetch = FetchType.EAGER)
