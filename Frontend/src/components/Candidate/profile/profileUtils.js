@@ -45,7 +45,12 @@ export function normalizeCandidate(candidate = {}) {
 
 export function getCandidateFileUrl(filename, disposition = "inline") {
   if (!filename) return "";
-  return `${API_BASE_URL}/candidates/file/${encodeURIComponent(filename)}?disposition=${disposition}`;
+  if (/^(data:|blob:|https?:\/\/)/i.test(filename)) return filename;
+
+  const cleanedName = String(filename).split(/[\\/]/).pop().trim();
+  if (!cleanedName) return "";
+
+  return `${API_BASE_URL}/candidates/file/${encodeURIComponent(cleanedName)}?disposition=${encodeURIComponent(disposition)}`;
 }
 
 export function getApiUrl(pathOrUrl) {

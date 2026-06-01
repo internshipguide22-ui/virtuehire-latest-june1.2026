@@ -22,7 +22,12 @@ import api from "../../services/api";
 import "./AdminDashboard.css";
 import "./CandidateDetails.css";
 import { useAppDialog } from "../common/AppDialog";
-import { getApiUrl, getCandidateFileUrl, getResumeFileName } from "../Candidate/profile/profileUtils";
+import {
+  DEFAULT_PROFILE_IMAGE,
+  getApiUrl,
+  getCandidateFileUrl,
+  getResumeFileName,
+} from "../Candidate/profile/profileUtils";
 
 const EMPTY_FORM = {
   fullName: "",
@@ -319,7 +324,13 @@ export default function CandidateDetails() {
             <div className="adm-candidate-profile">
               <div className="adm-candidate-avatar">
                 {candidate.profilePic ? (
-                  <img src={getCandidateFileUrl(candidate.profilePic)} alt={candidate.fullName} />
+                  <img
+                    src={getCandidateFileUrl(candidate.profilePic)}
+                    alt={candidate.fullName}
+                    onError={(event) => {
+                      event.currentTarget.src = DEFAULT_PROFILE_IMAGE;
+                    }}
+                  />
                 ) : (
                   getInitials(candidate.fullName)
                 )}

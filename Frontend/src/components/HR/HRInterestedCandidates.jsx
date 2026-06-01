@@ -65,6 +65,7 @@ export default function HRInterestedCandidates() {
     candidate: null,
     action: null,
   });
+  const [hrProfileImageFailed, setHrProfileImageFailed] = useState(false);
 
   useEffect(() => {
     setInterestedCandidates(getAllInterestedCandidates());
@@ -362,8 +363,12 @@ export default function HRInterestedCandidates() {
         {hrUser && (
           <div className="hri-profile-card">
             <div className="hri-profile-avatar">
-              {hrUser.profilePic ? (
-                <img src={hrUser.profilePic} alt={hrUser.fullName || hrUser.name} />
+              {hrUser.profilePic && !hrProfileImageFailed ? (
+                <img
+                  src={hrUser.profilePic}
+                  alt={hrUser.fullName || hrUser.name}
+                  onError={() => setHrProfileImageFailed(true)}
+                />
               ) : (
                 <span>{(hrUser.fullName || hrUser.name || "HR").charAt(0).toUpperCase()}</span>
               )}

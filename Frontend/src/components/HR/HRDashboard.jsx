@@ -89,6 +89,7 @@ const HRDashboard = () => {
   const [jobStatusFilter, setJobStatusFilter] = useState("all");
   const [jobRoleFilter, setJobRoleFilter] = useState("");
   const [jobLocationFilter, setJobLocationFilter] = useState("");
+  const [hrProfileImageFailed, setHrProfileImageFailed] = useState(false);
   const { showConfirm, dialogNode } = useAppDialog();
 
   useEffect(() => {
@@ -403,8 +404,12 @@ const HRDashboard = () => {
         {hr && (
           <div className="hr-profile-card">
             <div className="hr-profile-avatar">
-              {hr.profilePic ? (
-                <img src={hr.profilePic} alt={hr.fullName || hr.name} />
+              {hr.profilePic && !hrProfileImageFailed ? (
+                <img
+                  src={hr.profilePic}
+                  alt={hr.fullName || hr.name}
+                  onError={() => setHrProfileImageFailed(true)}
+                />
               ) : (
                 <span>{(hr.fullName || hr.name || "HR").charAt(0).toUpperCase()}</span>
               )}

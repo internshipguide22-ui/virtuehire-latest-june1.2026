@@ -22,8 +22,7 @@ import {
   ThumbsDown,
 } from "lucide-react";
 import api from "../../services/api";
-import { API_BASE_URL } from "../../config";
-import { DEFAULT_PROFILE_IMAGE } from "./profile/profileUtils";
+import { DEFAULT_PROFILE_IMAGE, getCandidateFileUrl } from "./profile/profileUtils";
 import "./CandidateWelcome.css";
 import "../Jobs/JobsModule.css";
 import {
@@ -81,9 +80,7 @@ export default function CandidateWelcome() {
       }
 
       if (parsedCandidate.profilePic) {
-        setProfileSrc(
-          `${API_BASE_URL}/candidates/file/${parsedCandidate.profilePic}`,
-        );
+        setProfileSrc(getCandidateFileUrl(parsedCandidate.profilePic));
       }
 
       try {
@@ -152,9 +149,7 @@ export default function CandidateWelcome() {
         localStorage.setItem("candidate", JSON.stringify(latestCandidate));
 
         if (latestCandidate.profilePic) {
-          setProfileSrc(
-            `${API_BASE_URL}/candidates/file/${latestCandidate.profilePic}`,
-          );
+          setProfileSrc(getCandidateFileUrl(latestCandidate.profilePic));
         }
 
         // Null-guarded: handles 404 or any failed response from my-assessments gracefully
@@ -268,9 +263,9 @@ export default function CandidateWelcome() {
     setCandidate(updatedCandidate);
     localStorage.setItem("candidate", JSON.stringify(updatedCandidate));
     if (updatedCandidate.profilePic) {
-      setProfileSrc(
-        `${API_BASE_URL}/candidates/file/${updatedCandidate.profilePic}`,
-      );
+      setProfileSrc(getCandidateFileUrl(updatedCandidate.profilePic));
+    } else {
+      setProfileSrc(DEFAULT_PROFILE_IMAGE);
     }
   };
 
