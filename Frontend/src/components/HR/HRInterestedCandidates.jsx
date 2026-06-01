@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import {
   getAllInterestedCandidates,
+  loadJobs,
   subscribeJobs,
 } from "../../utils/jobsStore";
 import api from "../../services/api";
@@ -69,6 +70,7 @@ export default function HRInterestedCandidates() {
 
   useEffect(() => {
     setInterestedCandidates(getAllInterestedCandidates());
+    loadJobs().then(() => setInterestedCandidates(getAllInterestedCandidates()));
     const unsubscribeJobs = subscribeJobs(() =>
       setInterestedCandidates(getAllInterestedCandidates()),
     );

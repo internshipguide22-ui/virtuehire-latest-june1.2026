@@ -13,9 +13,15 @@ const getTokenKeyForUrl = (url = "") => {
     return "candidate_token";
   }
   if (url.startsWith("/jobs")) {
-    return localStorage.getItem("user_role") === "admin"
-      ? "admin_token"
-      : "hr_token";
+    if (url.includes("/responses")) return "candidate_token";
+    const role = (
+      localStorage.getItem("user_role") ||
+      localStorage.getItem("role") ||
+      ""
+    ).toLowerCase();
+    if (role === "admin") return "admin_token";
+    if (role === "candidate") return "candidate_token";
+    return "hr_token";
   }
   return "token";
 };

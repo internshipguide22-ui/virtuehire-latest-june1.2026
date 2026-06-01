@@ -8,8 +8,12 @@ import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 @Entity
 @Table(name = "job_posts")
@@ -39,6 +43,9 @@ public class JobPost {
     private String status = "open";
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+
+    @Transient
+    private List<Map<String, Object>> candidateResponses = new ArrayList<>();
 
     @PrePersist
     public void onCreate() {
@@ -96,4 +103,9 @@ public class JobPost {
 
     public LocalDateTime getUpdatedAt() { return updatedAt; }
     public void setUpdatedAt(LocalDateTime updatedAt) { this.updatedAt = updatedAt; }
+
+    public List<Map<String, Object>> getCandidateResponses() { return candidateResponses; }
+    public void setCandidateResponses(List<Map<String, Object>> candidateResponses) {
+        this.candidateResponses = candidateResponses != null ? candidateResponses : new ArrayList<>();
+    }
 }

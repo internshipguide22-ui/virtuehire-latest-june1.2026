@@ -176,7 +176,7 @@ const resolveCandidateKey = (candidate = {}) =>
 
 const resolveHrKey = (hr = {}) => hr.id || hr.hrId || hr.email || "";
 
-export const setCandidateJobInterest = (jobId, candidate, status) => {
+const setLocalCandidateJobInterest = (jobId, candidate, status) => {
   const candidateKey = resolveCandidateKey(candidate);
   if (!candidateKey) return { updated: false, reason: "missing_candidate" };
 
@@ -222,6 +222,24 @@ export const setCandidateJobInterest = (jobId, candidate, status) => {
 
   persistJobs(updatedJobs);
   return result;
+};
+
+export const setCandidateJobInterest = async (jobId, candidate, status) => {
+  const candidateKey = resolveCandidateKey(candidate);
+  if (!candidateKey) return { updated: false, reason: "missing_candidate" };
+
+  try {
+    const response = await api.post(`/jobs/${jobId}/responses`, { status });
+    await loadJobs();
+    return response.data || { updated: true, status };
+  } catch (error) {
+    if (error.response?.status === 409) {
+      return { updated: false, reason: "already_responded", status };
+    }
+
+    console.warn("Saving job response locally because API update failed.", error);
+    return setLocalCandidateJobInterest(jobId, candidate, status);
+  }
 };
 
 export const getCandidateJobStatus = (job, candidate) => {

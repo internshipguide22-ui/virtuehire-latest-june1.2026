@@ -394,7 +394,7 @@ export default function CandidateWelcome() {
 
   const updateJobInterest = async (jobId, status) => {
     if (!candidate) return;
-    const result = setCandidateJobInterest(jobId, candidate, status);
+    const result = await setCandidateJobInterest(jobId, candidate, status);
 
     if (!result?.updated) {
       await showAlert({
